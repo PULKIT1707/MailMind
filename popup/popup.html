@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MailMind</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MailMind</h1>
+    </header>
+
+    <section class="api-key-section">
+      <h2>API Configuration</h2>
+      <div class="input-group">
+        <label for="api-key-input">Gemini API Key:</label>
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="api-key-input" 
+            placeholder="Enter your Gemini API key"
+            autocomplete="off"
+          />
+          <button 
+            type="button"
+            id="toggle-api-key-btn" 
+            class="toggle-visibility-btn"
+            aria-label="Show API key"
+            title="Show/Hide API key"
+          >
+            Show
+          </button>
+        </div>
+        <button id="save-api-key-btn" class="btn btn-primary">Save API Key</button>
+        <div id="api-key-validation" class="validation-message"></div>
+      </div>
+      <p class="help-text">
+        Get your API key from 
+        <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a>
+      </p>
+      <div id="api-key-status" class="status-message"></div>
+      
+      <details class="advanced-section">
+        <summary class="advanced-toggle">Advanced Options</summary>
+        <div class="advanced-content">
+          <button id="check-models-btn" class="btn btn-secondary">
+            Check Available Models
+          </button>
+          <div id="models-list" class="models-list models-list-hidden"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="summary-section summary-section-hidden" id="summary-section">
+      <div class="summary-header">
+        <h2>Email Summary</h2>
+        <button id="copy-summary-btn" class="btn-copy-summary" title="Copy summary">Copy</button>
+      </div>
+      <div id="summary-content" class="summary-content"></div>
+      
+      <h3>Suggested Replies</h3>
+      <div id="reply-buttons" class="reply-buttons"></div>
+    </section>
+
+    <section class="actions-section">
+      <button id="summarize-btn" class="btn btn-primary" disabled>
+        Summarize Current Email
+      </button>
+      <div id="empty-state" class="empty-state empty-state-hidden">
+        <div class="empty-state-icon"></div>
+        <p class="empty-state-text">Open an email in Gmail to get started</p>
+        <p class="empty-state-hint">Make sure you're viewing an email thread, then click the button above</p>
+      </div>
+      <div id="loading-indicator" class="loading loading-hidden">
+        <div class="spinner"></div>
+        <span>Processing...</span>
+      </div>
+      <div id="error-message" class="error-message error-message-hidden"></div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
