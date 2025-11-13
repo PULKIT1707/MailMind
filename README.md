@@ -44,8 +44,8 @@ A Chrome extension that uses Google's Gemini API to summarize Gmail email thread
 
 4. **Select the Extension Folder**
    - A file browser window will open
-   - Navigate to: `/Users/pulkitsrivastava/Documents/Projects/MailMind`
-   - **Important**: Select the `MailMind` folder itself (the one containing `manifest.json`)
+   - Navigate to the MailMind folder (the one containing `manifest.json`)
+   - **Important**: Select the `MailMind` folder itself
    - Click "Select" or "Open" (button name varies by OS)
 
 5. **Verify Installation**
@@ -71,7 +71,7 @@ A Chrome extension that uses Google's Gemini API to summarize Gmail email thread
 ### Method 1: Gmail Injected Button
 
 1. Open Gmail and navigate to any email thread
-2. Look for the "🧠 Summarize with Gemini" button in the email action bar
+2. Look for the "Summarize with MailMind" button in the email action bar
 3. Click the button to summarize the thread
 4. A modal will appear with the summary and reply suggestions
 5. Click any reply suggestion to insert it into Gmail's compose area
@@ -105,7 +105,7 @@ MailMind/
 - **Manifest Version**: 3
 - **Permissions**: `storage`, `activeTab`, `scripting`
 - **Host Permissions**: Gmail and Gemini API domains
-- **API Model**: `gemini-pro`
+- **API Models**: Supports multiple Gemini models with fallback (gemini-2.5-flash, gemini-2.5-pro, etc.)
 
 ## Notes
 
@@ -143,4 +143,3 @@ MailMind/
 ## License
 
 This project is provided as-is for educational and personal use.
-
